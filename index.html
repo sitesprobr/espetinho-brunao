@@ -9,15 +9,17 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #1a1310;
-      --bg2: #241a14;
-      --card: #2b1f18;
-      --ink: #f4e9dd;
-      --muted: #b89a82;
-      --fire: #e8731c;
-      --fire2: #c0400f;
-      --gold: #e6b24a;
-      --line: #403024;
+      --bg: #0c0a09;
+      --bg2: #141010;
+      --card: #171211;
+      --card2: #1e1715;
+      --ink: #f1e6d8;
+      --muted: #9c8470;
+      --fire: #ff6a1a;
+      --fire2: #b8300a;
+      --ember: #ffb347;
+      --gold: #d9a441;
+      --line: #2e2320;
       color-scheme: dark;
     }
 
@@ -25,8 +27,6 @@
 
     body {
       margin: 0;
-      background: radial-gradient(130% 70% at 50% 0%, #3a2418 0%, #1a1310 55%);
-      background-attachment: fixed;
       color: var(--ink);
       font-family: 'Oswald', system-ui, sans-serif;
       font-weight: 400;
@@ -34,70 +34,114 @@
       padding-bottom: 96px;
       position: relative;
       overflow-x: hidden;
+      background:
+        radial-gradient(80% 50% at 50% 100%, rgba(255,106,26,.12) 0%, transparent 60%),
+        radial-gradient(120% 70% at 50% -10%, #2a1109 0%, #0c0a09 55%);
+      background-attachment: fixed;
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(0,0,0,.6) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 60%, rgba(0,0,0,.5) 0 2px, transparent 3px),
+        radial-gradient(circle at 40% 80%, rgba(0,0,0,.5) 0 1px, transparent 2px),
+        radial-gradient(circle at 85% 20%, rgba(0,0,0,.6) 0 1px, transparent 2px);
+      background-size: 120px 120px, 90px 90px, 70px 70px, 100px 100px;
+    }
+
+    .glow { position: fixed; left: 0; right: 0; bottom: 0; height: 160px; z-index: 0; pointer-events: none;
+      background: radial-gradient(60% 120% at 50% 120%, rgba(255,106,26,.35) 0%, transparent 70%);
+      animation: brilhoBrasa 4s ease-in-out infinite; }
+    @keyframes brilhoBrasa { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
 
     .brasas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
     .brasas span {
       position: absolute; bottom: -20px; width: 6px; height: 6px; border-radius: 50%;
-      background: radial-gradient(circle, #ffd27a 0%, var(--fire) 55%, transparent 70%);
+      background: radial-gradient(circle, #fff1c2 0%, var(--ember) 40%, var(--fire) 65%, transparent 72%);
+      box-shadow: 0 0 8px rgba(255,140,40,.8);
       opacity: 0; animation: subirBrasa linear infinite;
     }
     @keyframes subirBrasa {
-      0% { transform: translateY(0) scale(1); opacity: 0 }
-      10% { opacity: .9 }
-      80% { opacity: .7 }
-      100% { transform: translateY(-108vh) scale(.3); opacity: 0 }
+      0% { transform: translateY(0) translateX(0) scale(1); opacity: 0 }
+      10% { opacity: 1 }
+      80% { opacity: .8 }
+      100% { transform: translateY(-110vh) translateX(20px) scale(.2); opacity: 0 }
+    }
+
+    .fumaca { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden }
+    .fumaca span {
+      position: absolute; bottom: -80px; width: 120px; height: 120px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(180,170,160,.10) 0%, transparent 70%);
+      filter: blur(8px); opacity: 0; animation: subirFumaca linear infinite;
+    }
+    @keyframes subirFumaca {
+      0% { transform: translateY(0) scale(.6); opacity: 0 }
+      15% { opacity: .5 }
+      100% { transform: translateY(-115vh) scale(1.8); opacity: 0 }
     }
 
     main { max-width: 640px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1 }
 
-    header { text-align: center; padding: 30px 0 8px; overflow: visible }
+    header { text-align: center; padding: 34px 0 8px; overflow: visible }
     .logo {
-      width: 200px; max-width: 66%; height: auto; object-fit: contain; margin: 10px auto 10px; display: none;
-      filter: drop-shadow(0 6px 16px rgba(0,0,0,.5));
+      width: 210px; max-width: 68%; height: auto; object-fit: contain; margin: 10px auto 10px; display: none;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,.6));
     }
     .titulo {
-      font-family: 'Bebas Neue', cursive; font-size: 52px; line-height: .95; letter-spacing: 1px;
-      margin: 6px 0 2px; color: var(--gold); text-shadow: 0 2px 0 #000, 0 0 18px rgba(232,115,28,.5);
+      font-family: 'Bebas Neue', cursive; font-size: 58px; line-height: .92; letter-spacing: 1.5px;
+      margin: 6px 0 2px; color: #f6d98b;
+      text-shadow: 0 1px 0 #000, 0 3px 6px #000, 0 0 22px rgba(255,106,26,.45);
+      animation: titBrasa 3.5s ease-in-out infinite;
     }
-    .titulo span { display: block; color: var(--fire) }
-    .tag { color: var(--muted); margin: 6px 0 0; font-weight: 500; letter-spacing: .5px }
+    .titulo span { display: block; color: var(--fire); text-shadow: 0 1px 0 #000, 0 0 26px rgba(255,106,26,.75) }
+    @keyframes titBrasa {
+      0%,100% { text-shadow: 0 1px 0 #000, 0 3px 6px #000, 0 0 18px rgba(255,106,26,.35) }
+      50% { text-shadow: 0 1px 0 #000, 0 3px 6px #000, 0 0 30px rgba(255,140,40,.65) }
+    }
+    .tag { color: var(--muted); margin: 8px 0 0; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; font-size: 13px }
+    .divisor { width: 90px; height: 3px; margin: 14px auto 0; border-radius: 3px;
+      background: linear-gradient(90deg, transparent, var(--fire), transparent) }
 
     .cat {
-      font-family: 'Bebas Neue', cursive; font-size: 30px; letter-spacing: 1.5px; color: #fff;
-      background: linear-gradient(90deg, var(--fire2), var(--fire)); padding: 6px 22px; border-radius: 10px;
-      margin: 26px 0 12px; text-align: center; box-shadow: 0 4px 14px rgba(192,64,15,.4); text-transform: uppercase;
+      font-family: 'Bebas Neue', cursive; font-size: 30px; letter-spacing: 2px; color: #f6d98b;
+      background: linear-gradient(180deg, #221815, #140d0b);
+      border: 1px solid #3a2a22; border-left: 4px solid var(--fire); border-right: 4px solid var(--fire);
+      padding: 9px 22px; border-radius: 8px;
+      margin: 30px 0 12px; text-align: center; text-transform: uppercase;
+      box-shadow: inset 0 1px 0 rgba(255,180,100,.12), 0 4px 14px rgba(0,0,0,.5);
+      text-shadow: 0 0 14px rgba(255,106,26,.4);
     }
 
-    .item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 3px 10px rgba(0,0,0,.3) }
+    .item { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.45); transition: border-color .2s ease, transform .2s ease }
+    .item:hover { border-color: #5a3a24; transform: translateY(-1px) }
     .item .esq { flex: 1; min-width: 0 }
     .item .nome { font-weight: 600; font-size: 17px }
     .item .desc { color: var(--muted); font-size: 13px }
-    .item .preco { color: var(--gold); font-weight: 700; font-size: 16px; white-space: nowrap }
+    .item .desc b { color: var(--gold); font-weight: 700 }
 
     .reveal { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease }
     .reveal.show { opacity: 1; transform: none }
 
     .q { display: flex; align-items: center; gap: 8px; flex: none }
-    .q button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
-    .q button.add { background: var(--fire); color: #fff }
+    .q button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #3a2a22; background: #1c1513; color: var(--ink); font: 700 20px/1 inherit; cursor: pointer }
+    .q button.add { background: linear-gradient(180deg, var(--fire), var(--fire2)); border-color: var(--fire2); color: #fff }
     .q output { min-width: 16px; text-align: center; font-weight: 700 }
 
-    .info { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 22px; text-align: center }
+    .info { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 24px; text-align: center }
     .info p { margin: 5px 0 }
     .info a { color: var(--gold); font-weight: 600 }
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 999px }
 
-    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--bg2); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10 }
-    .bar button { width: 100%; max-width: 608px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--fire2), var(--fire)); color: #fff; font: 600 17px inherit; padding: 14px; cursor: pointer; letter-spacing: .5px }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(180deg, rgba(12,10,9,.4), var(--bg)); backdrop-filter: blur(6px); border-top: 1px solid var(--line); display: flex; justify-content: center; z-index: 10 }
+    .bar button { width: 100%; max-width: 608px; border: 0; border-radius: 999px; background: linear-gradient(90deg, var(--fire2), var(--fire)); color: #fff; font: 600 17px inherit; padding: 14px; cursor: pointer; letter-spacing: .5px; text-transform: uppercase }
     .bar button:not(:disabled) { animation: pulsaBtn 2s ease-in-out infinite }
-    .bar button:disabled { opacity: .45; cursor: default; animation: none }
-    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(232,115,28,.5) } 70% { box-shadow: 0 0 0 12px rgba(232,115,28,0) } }
+    .bar button:disabled { opacity: .4; cursor: default; animation: none }
+    @keyframes pulsaBtn { 0%,100% { box-shadow: 0 0 0 0 rgba(255,106,26,.55) } 70% { box-shadow: 0 0 0 12px rgba(255,106,26,0) } }
 
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s }
     .overlay.aberto { opacity: 1; pointer-events: auto }
 
-    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg2); border-radius: 20px 20px 0 0; max-width: 640px; margin: 0 auto; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(0,0,0,.5) }
+    .drawer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--bg2); border-radius: 20px 20px 0 0; max-width: 640px; margin: 0 auto; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform .28s ease; box-shadow: 0 -8px 30px rgba(0,0,0,.6); border-top: 2px solid var(--fire) }
     .drawer.aberto { transform: translateY(0) }
     .drawer-topo { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 10px }
     .drawer-topo h3 { font-family: 'Bebas Neue', cursive; font-size: 26px; letter-spacing: 1px; margin: 0; color: var(--gold) }
@@ -115,19 +159,22 @@
     .drawer-rodape .btn { width: 100%; border: 0; border-radius: 999px; background: #25d366; color: #fff; font: 600 17px inherit; padding: 14px; cursor: pointer }
 
     @media (prefers-reduced-motion: reduce) {
-      .brasas, .bar button { animation: none !important }
+      .brasas, .fumaca, .glow, .bar button, .titulo { animation: none !important }
       .reveal { opacity: 1; transform: none }
     }
   </style>
 </head>
 
 <body>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="fumaca" id="fumaca" aria-hidden="true"></div>
   <div class="brasas" id="brasas" aria-hidden="true"></div>
   <main>
     <header>
       <img class="logo" id="logo" src="logo.png" alt="Espetinho do Brunão">
       <h1 class="titulo">ESPETINHO DO <span>BRUNÃO</span></h1>
-      <p class="tag">🔥 Espetos na brasa • Bebida gelada • Porções</p>
+      <p class="tag">🔥 Na brasa • Bem servido • Gelada na mão</p>
+      <div class="divisor"></div>
     </header>
 
     <div class="cat">🍖 Espetos</div>
@@ -193,15 +240,26 @@
 
     (function () {
       var box = document.getElementById("brasas");
-      if (!box) return;
-      for (var i = 0; i < 26; i++) {
-        var s = document.createElement("span");
-        s.style.left = Math.random() * 100 + "vw";
-        var sz = 3 + Math.random() * 6;
-        s.style.width = s.style.height = sz + "px";
-        s.style.animationDuration = (5 + Math.random() * 7) + "s";
-        s.style.animationDelay = (Math.random() * 8) + "s";
-        box.appendChild(s);
+      if (box) {
+        for (var i = 0; i < 30; i++) {
+          var s = document.createElement("span");
+          s.style.left = Math.random() * 100 + "vw";
+          var sz = 3 + Math.random() * 6;
+          s.style.width = s.style.height = sz + "px";
+          s.style.animationDuration = (5 + Math.random() * 7) + "s";
+          s.style.animationDelay = (Math.random() * 8) + "s";
+          box.appendChild(s);
+        }
+      }
+      var fb = document.getElementById("fumaca");
+      if (fb) {
+        for (var j = 0; j < 7; j++) {
+          var f = document.createElement("span");
+          f.style.left = (Math.random() * 100) + "vw";
+          f.style.animationDuration = (12 + Math.random() * 10) + "s";
+          f.style.animationDelay = (Math.random() * 12) + "s";
+          fb.appendChild(f);
+        }
       }
     })();
 
@@ -218,7 +276,7 @@
         var nm = document.createElement("div"); nm.className = "nome"; nm.textContent = n;
         esq.appendChild(nm);
         var dline = document.createElement("div"); dline.className = "desc";
-        dline.textContent = (sub ? sub + " • " : "") + "R$ " + preco + ",00";
+        dline.innerHTML = (sub ? sub + " • " : "") + "<b>R$ " + preco + ",00</b>";
         esq.appendChild(dline);
         var q = document.createElement("div"); q.className = "q";
         var minus = document.createElement("button"); minus.textContent = "−"; minus.hidden = true;
