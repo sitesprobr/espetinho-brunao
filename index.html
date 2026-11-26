@@ -127,7 +127,17 @@
     .q button.add { background: linear-gradient(180deg, var(--fire), var(--fire2)); border-color: var(--fire2); color: #fff }
     .q output { min-width: 16px; text-align: center; font-weight: 700 }
 
-    .info { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 24px; text-align: center }
+    .pix { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid #3a2a22; border-top: 3px solid var(--fire); border-radius: 14px; padding: 20px; margin-top: 22px; text-align: center }
+    .pix .pix-tit { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 1.5px; color: var(--gold); margin: 0 }
+    .pix .pix-sub { color: var(--muted); font-size: 13px; margin: 6px 0 14px }
+    .pix .pix-chave { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #0f0b0a; border: 1px dashed var(--fire); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px }
+    .pix .pix-chave .pix-valor { font-weight: 700; color: #fff; word-break: break-all; text-align: left; font-size: 16px; letter-spacing: .5px }
+    .pix .pix-copiar { flex: none; border: 0; border-radius: 10px; background: linear-gradient(180deg, var(--fire), var(--fire2)); color: #fff; font: 600 13px inherit; padding: 10px 16px; cursor: pointer; text-transform: uppercase; letter-spacing: .5px }
+    .pix .pix-copiar.ok { background: #2e9e4f }
+    .pix .pix-titular { color: var(--ink); font-weight: 600; font-size: 15px; margin: 4px 0 2px }
+    .pix .pix-aviso { color: var(--muted); font-size: 12.5px; margin-top: 8px }
+
+    .info { background: linear-gradient(180deg, var(--card2), var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 18px; text-align: center }
     .info p { margin: 5px 0 }
     .info a { color: var(--gold); font-weight: 600 }
     .info .zap { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: #25d366; color: #fff; text-decoration: none; font-weight: 600; padding: 10px 18px; border-radius: 999px }
@@ -189,6 +199,17 @@
     <div class="cat">🍺 Bebidas</div>
     <div id="bebidas"></div>
 
+    <div class="pix">
+      <p class="pix-tit">💳 Pagamento via Pix</p>
+      <p class="pix-sub">Faça o pedido, copie a chave e envie o comprovante no WhatsApp 🔥</p>
+      <div class="pix-chave">
+        <span class="pix-valor" id="pix-valor">+5517988158119</span>
+        <button class="pix-copiar" id="pix-copiar">Copiar</button>
+      </div>
+      <p class="pix-titular">👤 Bruno Valeriano Batista</p>
+      <p class="pix-aviso">Chave Pix: telefone (17) 98815-8119 • Envie o comprovante no WhatsApp para confirmar.</p>
+    </div>
+
     <div class="info">
       <p>🔥 Monte seu pedido e chame no WhatsApp!</p>
       <p id="insta-wrap" style="display:none">Instagram: <a id="insta-link" href="#" target="_blank" rel="noopener"></a></p>
@@ -225,6 +246,8 @@
   <script>
     var WHATS = "0000000000";
     var INSTA = "";
+    var PIX_CHAVE = "+5517988158119";
+    var PIX_TITULAR = "Bruno Valeriano Batista";
     var qty = {};
 
     (function () {
@@ -236,6 +259,23 @@
         il.textContent = "@" + INSTA;
         il.href = "https://instagram.com/" + INSTA;
       }
+    })();
+
+    (function () {
+      var btn = document.getElementById("pix-copiar");
+      if (!btn) return;
+      btn.onclick = function () {
+        var txt = PIX_CHAVE;
+        function ok() { btn.textContent = "Copiado ✓"; btn.classList.add("ok"); setTimeout(function () { btn.textContent = "Copiar"; btn.classList.remove("ok"); }, 2000); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok, function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var t = document.createElement("textarea"); t.value = txt; document.body.appendChild(t); t.select();
+          try { document.execCommand("copy"); ok(); } catch (e) {}
+          document.body.removeChild(t);
+        }
+      };
     })();
 
     (function () {
@@ -375,6 +415,7 @@
       if (tel) msg += "\nTelefone: " + tel;
       if (end) msg += "\nEndereço/Mesa: " + end;
       if (obs) msg += "\nObservações: " + obs;
+      msg += "\n\n💳 Pagamento via Pix\nChave: " + PIX_CHAVE + "\nTitular: " + PIX_TITULAR;
       window.open("https://wa.me/" + WHATS + "?text=" + encodeURIComponent(msg), "_blank");
     };
   </script>
