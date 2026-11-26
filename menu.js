@@ -8,7 +8,8 @@ var data = {
     ["Pão de alho", "", 12],
     ["Coração", "", 10],
     ["Panceta", "", 10],
-    ["Linguiça", "", 10]
+    ["Linguiça", "", 10],
+    ["Romeu e Julieta", "", 12]
   ],
   jantinha: [
     ["Jantinha", "", 25],
